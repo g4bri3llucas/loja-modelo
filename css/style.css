@@ -1,0 +1,77 @@
+/* ===== RESET: tira margens padrão do navegador ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* o tamanho inclui padding e borda */
+}
+
+/* ===== VARIÁVEIS: cores num lugar só, fácil de trocar depois ===== */
+:root {
+  --preto: #111111;
+  --branco: #ffffff;
+  --cinza: #f4f4f4;
+  --destaque: #e63946; /* cor de preço promocional e botões */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--preto);
+  background: var(--branco);
+}
+
+a {
+  text-decoration: none;
+  color: inherit; /* o link herda a cor do texto ao redor */
+}
+
+/* ===== FAIXA PROMOCIONAL ===== */
+.promo-bar {
+  background: var(--preto);
+  color: var(--branco);
+  display: flex;                 /* coloca os itens lado a lado */
+  justify-content: center;       /* centraliza na horizontal */
+  gap: 40px;                     /* espaço entre os textos */
+  padding: 10px 20px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== CABEÇALHO ===== */
+.header {
+  display: flex;
+  justify-content: space-between; /* logo à esquerda, ações à direita */
+  align-items: center;            /* alinha tudo na vertical */
+  padding: 20px 40px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  font-weight: 300; /* "MODELO" mais fininho que "LOJA" */
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+}
+
+.menu a {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.menu a:hover {
+  color: var(--destaque); /* muda de cor ao passar o mouse */
+}
+
+.header-actions {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
