@@ -5,27 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Produto | Loja Modelo</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- NOVO: estilos só desta página -->
   <link rel="stylesheet" href="css/produto.css">
 </head>
 <body>
 
-  <!-- FAIXA PROMOCIONAL (igual à da home) -->
+  <!-- FAIXA PROMOCIONAL -->
   <div class="promo-bar">
     <span>4x sem juros</span>
     <span>30% OFF em todo o site</span>
     <span>Frete grátis em qualquer compra</span>
   </div>
 
-  <!-- CABEÇALHO (igual ao da home, mas os links do menu apontam para index.html#...,
-       porque as seções ficam na home) -->
+  <!-- CABEÇALHO -->
   <header class="header">
     <a href="index.html" class="logo">LOJA<span>MODELO</span></a>
 
     <nav class="menu">
       <a href="index.html#mais-vendidos">Mais vendidos</a>
       <a href="index.html#ultima-chance">Última chance</a>
-      <a href="index.html#contato">Contato</a>
+      <a href="#contato">Contato</a>
     </nav>
 
     <div class="header-actions">
@@ -36,13 +34,41 @@
 
   <main class="produto-pagina">
     <a href="index.html" class="voltar">← Voltar para a loja</a>
-
-    <!-- O produto.js preenche este bloco com o produto escolhido -->
     <div id="produto-detalhe"></div>
   </main>
 
+  <!-- NOVO: RODAPÉ (o mesmo da home) -->
+  <footer class="rodape" id="contato">
+    <div class="rodape-conteudo">
+
+      <div class="rodape-coluna">
+        <h3>LOJA MODELO</h3>
+        <p>Peças exclusivas com conforto e estilo. Atendimento direto pelo WhatsApp.</p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h4>Atendimento</h4>
+        <a id="link-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="link-instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+        <p>Segunda a sábado, das 9h às 18h</p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h4>Compra</h4>
+        <p>4x sem juros no cartão</p>
+        <p>Frete grátis em qualquer compra</p>
+        <p>Pedido finalizado pelo WhatsApp</p>
+      </div>
+
+    </div>
+
+    <p class="rodape-copy">© 2026 Loja Modelo. Site de demonstração.</p>
+  </footer>
+
+  <!-- ALTERADO: entrou o rodape.js depois do carrinho.js -->
   <script src="js/produtos.js"></script>
   <script src="js/carrinho.js"></script>
+  <script src="js/rodape.js"></script>
   <script src="js/produto.js"></script>
 </body>
 </html>

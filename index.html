@@ -55,11 +55,40 @@
     </section>
   </main>
 
-  <!-- ALTERADO: o overlay e o painel do carrinho saíram daqui (o carrinho.js cria eles).
-       ALTERADO: agora são 3 scripts, e a ORDEM importa:
-       1) produtos.js  2) carrinho.js (usa os produtos)  3) main.js (usa os dois) -->
+  <!-- NOVO: RODAPÉ / CONTATO -->
+  <!-- O id "contato" é o destino do link "Contato" do menu -->
+  <footer class="rodape" id="contato">
+    <div class="rodape-conteudo">
+
+      <div class="rodape-coluna">
+        <h3>LOJA MODELO</h3>
+        <p>Peças exclusivas com conforto e estilo. Atendimento direto pelo WhatsApp.</p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h4>Atendimento</h4>
+        <!-- O href destes dois links é preenchido pelo rodape.js -->
+        <a id="link-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="link-instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+        <p>Segunda a sábado, das 9h às 18h</p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h4>Compra</h4>
+        <p>4x sem juros no cartão</p>
+        <p>Frete grátis em qualquer compra</p>
+        <p>Pedido finalizado pelo WhatsApp</p>
+      </div>
+
+    </div>
+
+    <p class="rodape-copy">© 2026 Loja Modelo. Site de demonstração.</p>
+  </footer>
+
+  <!-- ALTERADO: entrou o rodape.js, DEPOIS do carrinho.js (ele usa o NUMERO_WHATSAPP de lá) -->
   <script src="js/produtos.js"></script>
   <script src="js/carrinho.js"></script>
+  <script src="js/rodape.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

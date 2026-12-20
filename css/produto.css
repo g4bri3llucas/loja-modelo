@@ -1,7 +1,7 @@
 /* ===== PÁGINA DO PRODUTO ===== */
 .produto-pagina {
   max-width: 1100px;
-  margin: 0 auto;                /* centraliza a página */
+  margin: 0 auto;
   padding: 30px 40px 60px;
 }
 
@@ -16,7 +16,6 @@
   color: var(--destaque);
 }
 
-/* Duas colunas: imagem à esquerda, informações à direita */
 .produto-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -40,7 +39,7 @@
 }
 
 .produto-precos .preco-novo {
-  font-size: 26px;               /* preço maior que o do card */
+  font-size: 26px;
 }
 
 .produto-parcelas {
@@ -65,7 +64,7 @@
 
 .lista-tamanhos {
   display: flex;
-  flex-wrap: wrap;               /* quebra de linha se faltar espaço */
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -84,7 +83,6 @@
   border-color: var(--preto);
 }
 
-/* O JS adiciona esta classe no tamanho escolhido */
 .btn-tamanho.selecionado {
   background: var(--preto);
   color: var(--branco);
@@ -94,7 +92,7 @@
 .aviso-tamanho {
   color: var(--destaque);
   font-size: 14px;
-  min-height: 20px;              /* reserva o espaço, para o botão não "pular" quando o aviso aparece */
+  min-height: 20px;
   margin-bottom: 14px;
 }
 
@@ -119,5 +117,24 @@
 @media (max-width: 800px) {
   .produto-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* NOVO: ajustes de celular desta página */
+@media (max-width: 768px) {
+  .produto-pagina {
+    padding: 20px 16px 40px;     /* margens laterais menores */
+  }
+
+  .produto-layout {
+    gap: 24px;
+  }
+
+  .produto-info h1 {
+    font-size: 24px;
+  }
+
+  .produto-precos .preco-novo {
+    font-size: 22px;
   }
 }
