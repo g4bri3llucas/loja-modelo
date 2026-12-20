@@ -1,16 +1,16 @@
-/* ===== RESET: tira margens padrão do navegador ===== */
+/* ===== RESET ===== */
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /* o tamanho inclui padding e borda */
+  box-sizing: border-box;
 }
 
-/* ===== VARIÁVEIS: cores num lugar só, fácil de trocar depois ===== */
+/* ===== VARIÁVEIS ===== */
 :root {
   --preto: #111111;
   --branco: #ffffff;
   --cinza: #f4f4f4;
-  --destaque: #e63946; /* cor de preço promocional e botões */
+  --destaque: #e63946;
 }
 
 body {
@@ -21,16 +21,16 @@ body {
 
 a {
   text-decoration: none;
-  color: inherit; /* o link herda a cor do texto ao redor */
+  color: inherit;
 }
 
 /* ===== FAIXA PROMOCIONAL ===== */
 .promo-bar {
   background: var(--preto);
   color: var(--branco);
-  display: flex;                 /* coloca os itens lado a lado */
-  justify-content: center;       /* centraliza na horizontal */
-  gap: 40px;                     /* espaço entre os textos */
+  display: flex;
+  justify-content: center;
+  gap: 40px;
   padding: 10px 20px;
   font-size: 13px;
   text-transform: uppercase;
@@ -40,8 +40,8 @@ a {
 /* ===== CABEÇALHO ===== */
 .header {
   display: flex;
-  justify-content: space-between; /* logo à esquerda, ações à direita */
-  align-items: center;            /* alinha tudo na vertical */
+  justify-content: space-between;
+  align-items: center;
   padding: 20px 40px;
   border-bottom: 1px solid #e5e5e5;
 }
@@ -53,7 +53,7 @@ a {
 }
 
 .logo span {
-  font-weight: 300; /* "MODELO" mais fininho que "LOJA" */
+  font-weight: 300;
 }
 
 .menu {
@@ -67,11 +67,64 @@ a {
 }
 
 .menu a:hover {
-  color: var(--destaque); /* muda de cor ao passar o mouse */
+  color: var(--destaque);
 }
 
 .header-actions {
   display: flex;
   gap: 20px;
   font-size: 14px;
+}
+
+/* ===== NOVO: BANNER PRINCIPAL (HERO) ===== */
+.hero {
+  /* Degradê no lugar da foto. Depois troque por:
+     background: url("../img/banner.jpg") center/cover; */
+  background: linear-gradient(135deg, #1d1d1d 0%, #3a3a3a 100%);
+  color: var(--branco);
+  min-height: 460px;             /* altura mínima do banner */
+  display: flex;
+  align-items: center;           /* centraliza o conteúdo na vertical */
+  padding: 0 40px;
+}
+
+.hero-conteudo {
+  max-width: 520px;              /* evita que o texto fique largo demais */
+}
+
+.hero-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 13px;
+  color: var(--destaque);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero-texto {
+  font-size: 18px;
+  margin-bottom: 28px;
+  color: #dddddd;
+}
+
+/* ===== NOVO: BOTÃO (será reutilizado nos cards) ===== */
+.botao {
+  display: inline-block;         /* permite padding em um link */
+  background: var(--destaque);
+  color: var(--branco);
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.2s;   /* suaviza a troca de cor */
+}
+
+.botao:hover {
+  background: #c1121f;           /* vermelho mais escuro no hover */
 }
