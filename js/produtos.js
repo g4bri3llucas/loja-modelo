@@ -1,5 +1,4 @@
 // ===== DADOS DOS PRODUTOS =====
-// (movidos do main.js: agora a home e a página do produto usam a mesma lista)
 const maisVendidos = [
   { id: 1, nome: "Jeans Baggy Azul",   preco: 389.90, cor: "#3b5b7a" },
   { id: 2, nome: "Jeans Baggy Preto",  preco: 399.90, cor: "#1f1f1f" },
@@ -20,7 +19,6 @@ const ultimaChance = [
 
 const todosProdutos = [...maisVendidos, ...ultimaChance];
 
-// NOVO: tamanhos disponíveis. Para roupa de cima, troque por ["P", "M", "G", "GG"].
 const TAMANHOS = ["38", "40", "42", "44", "46"];
 
 const DESCONTO = 0.30;
@@ -37,7 +35,22 @@ function precoComDesconto(produto) {
   return produto.preco * (1 - DESCONTO);
 }
 
-// NOVO: acha um produto pelo id. Devolve undefined se não existir.
 function buscarProduto(id) {
   return todosProdutos.find(p => p.id === id);
+}
+
+// ===== NOVO: IMAGENS =====
+
+// Caminho da foto do produto. Convenção: img/produtos/ID.jpg
+// Exemplo: o produto de id 3 usa img/produtos/3.jpg
+function imagemDoProduto(produto) {
+  return `img/produtos/${produto.id}.jpg`;
+}
+
+// Devolve o valor do "background" do produto: a foto por cima e a cor por baixo.
+// Em CSS, quando há vários fundos separados por vírgula, o primeiro fica na frente.
+// Se a foto não existir, a cor aparece no lugar, então o site nunca fica com buraco.
+// "center / cover" centraliza a foto e faz ela preencher o espaço sem distorcer.
+function fundoProduto(produto) {
+  return `url('${imagemDoProduto(produto)}') center / cover no-repeat, ${produto.cor}`;
 }

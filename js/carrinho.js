@@ -1,10 +1,13 @@
+// ===== CONFIGURAÇÃO =====
+// Formato: 55 (Brasil) + DDD + número, só dígitos. ESTE É UM NÚMERO FALSO DE EXEMPLO.
+// Mantenha aqui o valor que você já estava usando.
+const NUMERO_WHATSAPP = "5562999999999";
+
 // ===== CARRINHO (usado por todas as páginas) =====
 // Cada item é { id, tamanho, qtd }.
-// O mesmo produto em tamanhos diferentes vira linhas diferentes.
 let carrinho = [];
 
-// NOVO: cria o HTML do painel e coloca no final do <body>.
-// Assim index.html e produto.html não precisam repetir esse bloco.
+// Cria o HTML do painel e coloca no final do <body>.
 function injetarCarrinho() {
   document.body.insertAdjacentHTML("beforeend", `
     <div class="overlay" id="overlay"></div>
@@ -19,19 +22,16 @@ function injetarCarrinho() {
 
       <div class="carrinho-rodape">
         <p class="carrinho-total">Total: <strong id="carrinho-total">R$ 0,00</strong></p>
-        <!-- Na etapa 6 entra aqui o botão "Finalizar pelo WhatsApp" -->
+        <button class="botao-whatsapp" id="btn-finalizar">Finalizar pelo WhatsApp</button>
       </div>
     </aside>
   `);
 }
 
-// Lê o carrinho salvo no navegador.
 function carregarCarrinho() {
   try {
     const salvo = localStorage.getItem("carrinho");
     const lista = salvo ? JSON.parse(salvo) : [];
-    // ALTERADO: descarta itens antigos (da etapa 4) que não têm tamanho
-    // ou cujo produto não existe mais.
     carrinho = lista.filter(i => i.tamanho && buscarProduto(i.id));
   } catch (erro) {
     carrinho = [];
@@ -46,12 +46,10 @@ function salvarCarrinho() {
   }
 }
 
-// NOVO: procura o item que tenha o mesmo produto E o mesmo tamanho.
 function acharItem(id, tamanho) {
   return carrinho.find(i => i.id === id && i.tamanho === tamanho);
 }
 
-// ALTERADO: agora recebe também o tamanho.
 function adicionarAoCarrinho(id, tamanho) {
   const item = acharItem(id, tamanho);
   if (item) {
@@ -62,7 +60,6 @@ function adicionarAoCarrinho(id, tamanho) {
   atualizarCarrinho();
 }
 
-// ALTERADO: recebe o tamanho para mexer na linha certa.
 function alterarQuantidade(id, tamanho, delta) {
   const item = acharItem(id, tamanho);
   if (!item) return;
@@ -74,7 +71,6 @@ function alterarQuantidade(id, tamanho, delta) {
   }
 }
 
-// ALTERADO: remove só a linha com aquele produto e aquele tamanho.
 function removerDoCarrinho(id, tamanho) {
   carrinho = carrinho.filter(i => !(i.id === id && i.tamanho === tamanho));
   atualizarCarrinho();
@@ -91,12 +87,12 @@ function contarItens() {
   return carrinho.reduce((soma, item) => soma + item.qtd, 0);
 }
 
-// ALTERADO: mostra o tamanho no nome e guarda o tamanho nos botões (data-tam).
 function criarItemCarrinho(item) {
   const produto = buscarProduto(item.id);
   return `
     <div class="item-carrinho">
-      <div class="item-cor" style="background: ${produto.cor};"></div>
+      <!-- ALTERADO: a miniatura agora usa a foto (com a cor como reserva) -->
+      <div class="item-cor" style="background: ${fundoProduto(produto)};"></div>
       <div class="item-info">
         <p class="item-nome">${produto.nome} (Tam. ${item.tamanho})</p>
         <p class="item-preco">${formatarPreco(precoComDesconto(produto))}</p>
@@ -122,6 +118,8 @@ function atualizarCarrinho() {
 
   document.getElementById("carrinho-total").textContent = formatarPreco(calcularTotal());
   document.getElementById("contador-carrinho").textContent = contarItens();
+  document.getElementById("btn-finalizar").disabled = carrinho.length === 0;
+
   salvarCarrinho();
 }
 
@@ -135,17 +133,38 @@ function fecharCarrinho() {
   document.getElementById("overlay").classList.remove("ativo");
 }
 
+// ===== WHATSAPP =====
+function montarMensagem() {
+  let texto = "Olá! Gostaria de fazer este pedido:\n\n";
+
+  carrinho.forEach(item => {
+    const produto = buscarProduto(item.id);
+    const subtotal = precoComDesconto(produto) * item.qtd;
+    texto += `• ${item.qtd}x ${produto.nome} (Tam. ${item.tamanho}) - ${formatarPreco(subtotal)}\n`;
+  });
+
+  texto += `\nTotal: ${formatarPreco(calcularTotal())}`;
+  return texto;
+}
+
+function finalizarPeloWhatsApp() {
+  if (carrinho.length === 0) return;
+
+  const mensagem = encodeURIComponent(montarMensagem());
+  const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${mensagem}`;
+
+  window.open(url, "_blank");
+}
+
 // ===== INICIALIZAÇÃO DO CARRINHO =====
-// Esta ordem importa: primeiro cria o painel, depois liga os cliques nele.
 injetarCarrinho();
 
-// Cliques dentro do carrinho (+, −, remover).
 document.getElementById("carrinho-itens").addEventListener("click", function (evento) {
   const botao = evento.target.closest("button");
   if (!botao) return;
 
   const id = Number(botao.dataset.id);
-  const tamanho = botao.dataset.tam;   // NOVO: lê o tamanho do botão
+  const tamanho = botao.dataset.tam;
   const acao = botao.dataset.acao;
 
   if (acao === "mais") alterarQuantidade(id, tamanho, 1);
@@ -153,15 +172,14 @@ document.getElementById("carrinho-itens").addEventListener("click", function (ev
   if (acao === "remover") removerDoCarrinho(id, tamanho);
 });
 
-// Abrir pelo link "Carrinho" do cabeçalho.
 document.getElementById("btn-carrinho").addEventListener("click", function (evento) {
   evento.preventDefault();
   abrirCarrinho();
 });
 
-// Fechar pelo ✕ e pelo fundo escuro.
 document.getElementById("fechar-carrinho").addEventListener("click", fecharCarrinho);
 document.getElementById("overlay").addEventListener("click", fecharCarrinho);
+document.getElementById("btn-finalizar").addEventListener("click", finalizarPeloWhatsApp);
 
 carregarCarrinho();
 atualizarCarrinho();

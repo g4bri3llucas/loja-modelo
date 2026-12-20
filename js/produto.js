@@ -7,10 +7,9 @@ const produto = buscarProduto(idProduto);
 
 const area = document.getElementById("produto-detalhe");
 
-// Guarda o tamanho que o cliente clicou. null = ainda não escolheu.
 let tamanhoSelecionado = null;
 
-// 2) Se o id não existir (ex.: produto.html?id=999), mostra uma mensagem amigável.
+// 2) Se o id não existir, mostra uma mensagem amigável.
 if (!produto) {
   area.innerHTML = `
     <p class="produto-erro">
@@ -23,19 +22,19 @@ if (!produto) {
 
 // 3) Monta o HTML do produto.
 function montarPagina() {
-  document.title = produto.nome + " | Loja Modelo"; // muda o título da aba
+  document.title = produto.nome + " | Loja Modelo";
 
-  // Um botão para cada tamanho da lista TAMANHOS.
   const botoesTamanho = TAMANHOS.map(t =>
     `<button class="btn-tamanho" data-tam="${t}">${t}</button>`
   ).join("");
 
   const precoPromo = precoComDesconto(produto);
-  const parcela = precoPromo / 4; // 4x sem juros, como diz a faixa do topo
+  const parcela = precoPromo / 4;
 
   area.innerHTML = `
     <div class="produto-layout">
-      <div class="produto-imagem" style="background: ${produto.cor};">
+      <!-- ALTERADO: o fundo agora vem de fundoProduto (foto + cor de reserva) -->
+      <div class="produto-imagem" style="background: ${fundoProduto(produto)};">
         <span class="etiqueta-desconto">-30%</span>
       </div>
 
@@ -70,25 +69,21 @@ function ligarEventos() {
   const lista = document.getElementById("lista-tamanhos");
   const aviso = document.getElementById("aviso-tamanho");
 
-  // Clique em um tamanho: marca ele e desmarca os outros.
   lista.addEventListener("click", function (evento) {
     const botao = evento.target.closest(".btn-tamanho");
     if (!botao) return;
 
-    // tira a marcação de todos...
     lista.querySelectorAll(".btn-tamanho").forEach(b => b.classList.remove("selecionado"));
-    // ...e marca só o clicado
     botao.classList.add("selecionado");
 
     tamanhoSelecionado = botao.dataset.tam;
-    aviso.textContent = ""; // apaga o aviso de erro, se estava aparecendo
+    aviso.textContent = "";
   });
 
-  // Clique em "Adicionar ao carrinho".
   document.getElementById("btn-adicionar").addEventListener("click", function () {
     if (!tamanhoSelecionado) {
       aviso.textContent = "Selecione um tamanho para continuar.";
-      return; // para aqui: não adiciona nada
+      return;
     }
     adicionarAoCarrinho(produto.id, tamanhoSelecionado);
     abrirCarrinho();

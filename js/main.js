@@ -1,9 +1,6 @@
 // ===== HOME: DESENHA OS CARDS =====
-// Os dados (maisVendidos, ultimaChance) e as funções de preço
-// vêm de produtos.js, que é carregado antes deste arquivo.
+// Os dados e as funções de preço e imagem vêm de produtos.js.
 
-// ALTERADO: o card agora leva para a página do produto.
-// A imagem, o nome e o botão são links para produto.html?id=NUMERO.
 function criarCard(produto) {
   const precoPromo = precoComDesconto(produto);
   const link = `produto.html?id=${produto.id}`;
@@ -11,7 +8,8 @@ function criarCard(produto) {
   return `
     <article class="card">
       <a href="${link}">
-        <div class="card-imagem" style="background: ${produto.cor};">
+        <!-- ALTERADO: o fundo agora vem de fundoProduto (foto + cor de reserva) -->
+        <div class="card-imagem" style="background: ${fundoProduto(produto)};">
           <span class="etiqueta-desconto">-30%</span>
         </div>
       </a>
