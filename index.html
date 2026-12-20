@@ -27,7 +27,8 @@
 
     <div class="header-actions">
       <a href="#" class="conta">Acesse sua conta</a>
-      <a href="#" class="carrinho">Carrinho (0)</a>
+      <!-- ALTERADO: ganhou id para o JS abrir o painel, e o número virou um <span> com id para o JS atualizar -->
+      <a href="#" class="carrinho" id="btn-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</a>
     </div>
   </header>
 
@@ -42,20 +43,37 @@
       </div>
     </section>
 
-    <!-- NOVO: SEÇÃO MAIS VENDIDOS -->
-    <!-- O id "mais-vendidos" é o destino do link do menu e do botão do banner -->
+    <!-- SEÇÃO MAIS VENDIDOS -->
     <section class="secao" id="mais-vendidos">
       <h2>Mais vendidos</h2>
-      <!-- Este bloco começa vazio: o JavaScript preenche com os cards -->
       <div class="grid-produtos" id="grid-mais-vendidos"></div>
     </section>
 
-    <!-- NOVO: SEÇÃO ÚLTIMA CHANCE -->
+    <!-- SEÇÃO ÚLTIMA CHANCE -->
     <section class="secao secao-cinza" id="ultima-chance">
       <h2>Peças que não vão voltar: última chance</h2>
       <div class="grid-produtos" id="grid-ultima-chance"></div>
     </section>
   </main>
+
+  <!-- NOVO: FUNDO ESCURO QUE APARECE ATRÁS DO CARRINHO -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- NOVO: PAINEL DO CARRINHO (desliza pela direita) -->
+  <aside class="carrinho-painel" id="carrinho-painel">
+    <div class="carrinho-topo">
+      <h2>Seu carrinho</h2>
+      <button class="fechar" id="fechar-carrinho" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <!-- O JS preenche esta área com os itens -->
+    <div class="carrinho-itens" id="carrinho-itens"></div>
+
+    <div class="carrinho-rodape">
+      <p class="carrinho-total">Total: <strong id="carrinho-total">R$ 0,00</strong></p>
+      <!-- Na etapa 5 entra aqui o botão "Finalizar pelo WhatsApp" -->
+    </div>
+  </aside>
 
   <script src="js/main.js"></script>
 </body>

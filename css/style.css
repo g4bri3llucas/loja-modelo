@@ -76,6 +76,11 @@ a {
   font-size: 14px;
 }
 
+.carrinho {
+  cursor: pointer;               /* NOVO: mãozinha no link do carrinho */
+  font-weight: bold;             /* NOVO: destaca o carrinho */
+}
+
 /* ===== BANNER PRINCIPAL (HERO) ===== */
 .hero {
   background: linear-gradient(135deg, #1d1d1d 0%, #3a3a3a 100%);
@@ -121,22 +126,22 @@ a {
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: background 0.2s;
-  border: none;                  /* ALTERADO: remove a borda padrão do <button> */
-  cursor: pointer;               /* ALTERADO: mostra a "mãozinha" ao passar o mouse */
-  font-family: inherit;          /* ALTERADO: botão usa a mesma fonte do site */
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .botao:hover {
   background: #c1121f;
 }
 
-/* ===== NOVO: SEÇÕES DE PRODUTOS ===== */
+/* ===== SEÇÕES DE PRODUTOS ===== */
 .secao {
   padding: 60px 40px;
 }
 
 .secao-cinza {
-  background: var(--cinza);      /* fundo cinza para separar as duas seções */
+  background: var(--cinza);
 }
 
 .secao h2 {
@@ -147,17 +152,16 @@ a {
   letter-spacing: 1px;
 }
 
-/* ===== NOVO: GRADE DE PRODUTOS ===== */
+/* ===== GRADE DE PRODUTOS ===== */
 .grid-produtos {
   display: grid;
-  /* Cria quantas colunas de no mínimo 220px couberem. Já é meio responsivo. */
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
   max-width: 1200px;
-  margin: 0 auto;                /* centraliza a grade na tela */
+  margin: 0 auto;
 }
 
-/* ===== NOVO: CARD DE PRODUTO ===== */
+/* ===== CARD DE PRODUTO ===== */
 .card {
   background: var(--branco);
   text-align: center;
@@ -165,13 +169,13 @@ a {
 }
 
 .card-imagem {
-  position: relative;            /* permite posicionar a etiqueta dentro dele */
-  aspect-ratio: 3 / 4;           /* proporção de foto de moda (retrato) */
+  position: relative;
+  aspect-ratio: 3 / 4;
   margin-bottom: 14px;
 }
 
 .etiqueta-desconto {
-  position: absolute;            /* fixa a etiqueta no canto da imagem */
+  position: absolute;
   top: 10px;
   left: 10px;
   background: var(--destaque);
@@ -193,7 +197,7 @@ a {
 
 .preco-antigo {
   color: #888888;
-  text-decoration: line-through; /* risca o preço antigo */
+  text-decoration: line-through;
   margin-right: 8px;
   font-size: 14px;
 }
@@ -207,4 +211,147 @@ a {
 .botao-card {
   padding: 12px 0;
   width: 80%;
+}
+
+/* ===== NOVO: FUNDO ESCURO (OVERLAY) ===== */
+.overlay {
+  position: fixed;               /* fica fixo na tela, mesmo com rolagem */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* preto com 50% de transparência */
+  display: none;                 /* escondido por padrão */
+  z-index: 90;                   /* fica acima do conteúdo da página */
+}
+
+.overlay.ativo {
+  display: block;                /* o JS adiciona a classe "ativo" e ele aparece */
+}
+
+/* ===== NOVO: PAINEL DO CARRINHO ===== */
+.carrinho-painel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  max-width: 100%;               /* no celular nunca passa da largura da tela */
+  height: 100%;
+  background: var(--branco);
+  z-index: 100;                  /* acima do overlay */
+  display: flex;
+  flex-direction: column;        /* topo, itens e rodapé empilhados */
+  transform: translateX(100%);   /* empurra o painel para fora da tela (direita) */
+  transition: transform 0.3s;    /* anima a entrada */
+}
+
+.carrinho-painel.ativo {
+  transform: translateX(0);      /* traz o painel para dentro da tela */
+}
+
+.carrinho-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.carrinho-topo h2 {
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.fechar {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.carrinho-itens {
+  flex: 1;                       /* ocupa todo o espaço livre entre topo e rodapé */
+  overflow-y: auto;              /* cria rolagem se tiver muitos itens */
+  padding: 10px 20px;
+}
+
+.carrinho-vazio {
+  text-align: center;
+  color: #888888;
+  margin-top: 40px;
+}
+
+/* ===== NOVO: ITEM DO CARRINHO ===== */
+.item-carrinho {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.item-cor {
+  width: 64px;
+  height: 84px;
+  flex-shrink: 0;                /* impede o quadradinho de encolher */
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-nome {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.item-preco {
+  color: var(--destaque);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.item-quantidade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-quantidade button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #cccccc;
+  background: var(--branco);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.item-quantidade button:hover {
+  background: var(--cinza);
+}
+
+.item-remover {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888888;
+  font-size: 16px;
+}
+
+.item-remover:hover {
+  color: var(--destaque);
+}
+
+/* ===== NOVO: RODAPÉ DO CARRINHO ===== */
+.carrinho-rodape {
+  padding: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.carrinho-total {
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
 }
