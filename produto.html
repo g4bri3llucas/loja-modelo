@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto | Loja Modelo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- NOVO: estilos só desta página -->
+  <link rel="stylesheet" href="css/produto.css">
+</head>
+<body>
+
+  <!-- FAIXA PROMOCIONAL (igual à da home) -->
+  <div class="promo-bar">
+    <span>4x sem juros</span>
+    <span>30% OFF em todo o site</span>
+    <span>Frete grátis em qualquer compra</span>
+  </div>
+
+  <!-- CABEÇALHO (igual ao da home, mas os links do menu apontam para index.html#...,
+       porque as seções ficam na home) -->
+  <header class="header">
+    <a href="index.html" class="logo">LOJA<span>MODELO</span></a>
+
+    <nav class="menu">
+      <a href="index.html#mais-vendidos">Mais vendidos</a>
+      <a href="index.html#ultima-chance">Última chance</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#" class="conta">Acesse sua conta</a>
+      <a href="#" class="carrinho" id="btn-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="produto-pagina">
+    <a href="index.html" class="voltar">← Voltar para a loja</a>
+
+    <!-- O produto.js preenche este bloco com o produto escolhido -->
+    <div id="produto-detalhe"></div>
+  </main>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/produto.js"></script>
+</body>
+</html>
