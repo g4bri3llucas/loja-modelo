@@ -76,20 +76,18 @@ a {
   font-size: 14px;
 }
 
-/* ===== NOVO: BANNER PRINCIPAL (HERO) ===== */
+/* ===== BANNER PRINCIPAL (HERO) ===== */
 .hero {
-  /* Degradê no lugar da foto. Depois troque por:
-     background: url("../img/banner.jpg") center/cover; */
   background: linear-gradient(135deg, #1d1d1d 0%, #3a3a3a 100%);
   color: var(--branco);
-  min-height: 460px;             /* altura mínima do banner */
+  min-height: 460px;
   display: flex;
-  align-items: center;           /* centraliza o conteúdo na vertical */
+  align-items: center;
   padding: 0 40px;
 }
 
 .hero-conteudo {
-  max-width: 520px;              /* evita que o texto fique largo demais */
+  max-width: 520px;
 }
 
 .hero-etiqueta {
@@ -112,9 +110,9 @@ a {
   color: #dddddd;
 }
 
-/* ===== NOVO: BOTÃO (será reutilizado nos cards) ===== */
+/* ===== BOTÃO ===== */
 .botao {
-  display: inline-block;         /* permite padding em um link */
+  display: inline-block;
   background: var(--destaque);
   color: var(--branco);
   padding: 14px 32px;
@@ -122,9 +120,91 @@ a {
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: background 0.2s;   /* suaviza a troca de cor */
+  transition: background 0.2s;
+  border: none;                  /* ALTERADO: remove a borda padrão do <button> */
+  cursor: pointer;               /* ALTERADO: mostra a "mãozinha" ao passar o mouse */
+  font-family: inherit;          /* ALTERADO: botão usa a mesma fonte do site */
 }
 
 .botao:hover {
-  background: #c1121f;           /* vermelho mais escuro no hover */
+  background: #c1121f;
+}
+
+/* ===== NOVO: SEÇÕES DE PRODUTOS ===== */
+.secao {
+  padding: 60px 40px;
+}
+
+.secao-cinza {
+  background: var(--cinza);      /* fundo cinza para separar as duas seções */
+}
+
+.secao h2 {
+  font-size: 26px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* ===== NOVO: GRADE DE PRODUTOS ===== */
+.grid-produtos {
+  display: grid;
+  /* Cria quantas colunas de no mínimo 220px couberem. Já é meio responsivo. */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;                /* centraliza a grade na tela */
+}
+
+/* ===== NOVO: CARD DE PRODUTO ===== */
+.card {
+  background: var(--branco);
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.card-imagem {
+  position: relative;            /* permite posicionar a etiqueta dentro dele */
+  aspect-ratio: 3 / 4;           /* proporção de foto de moda (retrato) */
+  margin-bottom: 14px;
+}
+
+.etiqueta-desconto {
+  position: absolute;            /* fixa a etiqueta no canto da imagem */
+  top: 10px;
+  left: 10px;
+  background: var(--destaque);
+  color: var(--branco);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.card-nome {
+  font-size: 15px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.precos {
+  margin-bottom: 14px;
+}
+
+.preco-antigo {
+  color: #888888;
+  text-decoration: line-through; /* risca o preço antigo */
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.preco-novo {
+  color: var(--destaque);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.botao-card {
+  padding: 12px 0;
+  width: 80%;
 }

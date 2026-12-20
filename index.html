@@ -32,7 +32,7 @@
   </header>
 
   <main>
-    <!-- NOVO: BANNER PRINCIPAL (HERO) -->
+    <!-- BANNER PRINCIPAL (HERO) -->
     <section class="hero">
       <div class="hero-conteudo">
         <p class="hero-etiqueta">Nova coleção</p>
@@ -42,7 +42,19 @@
       </div>
     </section>
 
-    <!-- Nas próximas etapas entram aqui: produtos -->
+    <!-- NOVO: SEÇÃO MAIS VENDIDOS -->
+    <!-- O id "mais-vendidos" é o destino do link do menu e do botão do banner -->
+    <section class="secao" id="mais-vendidos">
+      <h2>Mais vendidos</h2>
+      <!-- Este bloco começa vazio: o JavaScript preenche com os cards -->
+      <div class="grid-produtos" id="grid-mais-vendidos"></div>
+    </section>
+
+    <!-- NOVO: SEÇÃO ÚLTIMA CHANCE -->
+    <section class="secao secao-cinza" id="ultima-chance">
+      <h2>Peças que não vão voltar: última chance</h2>
+      <div class="grid-produtos" id="grid-ultima-chance"></div>
+    </section>
   </main>
 
   <script src="js/main.js"></script>
